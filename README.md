@@ -302,10 +302,12 @@ In Render:
 2. Choose **Docker** as the language/runtime, select the deployment branch, leave the root directory empty, and use `./Dockerfile` as the Dockerfile path.
 3. Leave Build Command, Start Command, and Docker Command empty; Render uses the Dockerfile.
 4. Configure `DB_URL`, `DB_USER`, `DB_PASSWORD`, and `API_SECRET`. The container reads Render's `PORT` value and defaults to port 10000 when run elsewhere.
-5. Set the health check path to `/api/madisonsc/picks/latest` so readiness checks also verify database-backed reads.
+5. Set the health check path to `/` so checks verify that the application serves its frontend without querying PostgreSQL and preventing Neon from suspending. This check does not verify database connectivity.
 6. Deploy the selected commit. Verify `/`, `/survivor`, `/madisonsc`, `/madisonsc/picks/latest`, direct annual, weekly, and contestant-picks URLs, their public JSON endpoints, and a missing `/api` route.
 
 The initial production startup recorded baseline 0 and applied V1 successfully. Automatic baselining has since been removed from `application.yml`, restoring Flyway's default of `false` for subsequent deployments.
+
+The Hikari connection pool in `backend/src/main/resources/application.yml` allows zero idle connections, closes unused connections after about one minute, and disables periodic keepalive pings. These settings allow Neon to suspend during quiet periods; new database requests establish connections on demand and may incur wake-up latency. Render environment overrides for `SPRING_DATASOURCE_HIKARI_MINIMUMIDLE`, `SPRING_DATASOURCE_HIKARI_IDLETIMEOUT`, or `SPRING_DATASOURCE_HIKARI_KEEPALIVETIME` take precedence over the file. Deploy the changes for them to affect production, and configure the health-check path separately in Render.
 
 ## Planned architecture
 
