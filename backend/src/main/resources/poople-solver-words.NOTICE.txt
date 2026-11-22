@@ -1,0 +1,9 @@
+ENABLE word list (four-letter subset)
+Originators: Alan Beale and Mendel Cooper.
+License: Public domain.
+Source: https://github.com/dolph/dictionary/blob/master/enable1.txt
+Downloaded: 2026-11-22
+Source SHA-256: 3f16130220645692ed49c7134e24a18504c2ca55b3c012f7290e3e77c63b1a89
+Transformation: retain exactly four ASCII letters, uppercase, deduplicate, sort.
+License reference: https://sources.debian.org/src/openoffice.org-dictionaries/1%3A3.2.1-2/en/README_en_US.txt
+This list is independent of the dictionary used by poople.io.

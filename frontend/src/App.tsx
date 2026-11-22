@@ -6,6 +6,7 @@ import LatestWeekPage from './projects/madisonsc/pages/picks/LatestWeekPage';
 import WeeklyPicksPage from './projects/madisonsc/pages/picks/WeeklyPicksPage';
 import YearlyPicksPage from './projects/madisonsc/pages/picks/YearlyPicksPage';
 import SurvivorPage from './projects/survivor/pages/SurvivorPage';
+import PoopleSolverPage from './projects/poople-solver/pages/PoopleSolverPage';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 
 function NotFoundPage() {
@@ -24,6 +25,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/survivor" element={<SurvivorPage />} />
+        <Route path="/poople-solver" element={<PoopleSolverPage />} />
         <Route path="/madisonsc" element={<RootPage />} />
         <Route path="/madisonsc/contestants/:contestant/picks" element={<ContestantPicksPage />} />
         <Route path="/madisonsc/picks/latest" element={<LatestWeekPage />} />

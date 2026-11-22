@@ -1,0 +1,37 @@
+.poople-solver {
+  max-width: 64rem;
+  color: #29241f;
+}
+
+.poople-solver .poople-intro { max-width: 38rem; margin: 0 auto 2rem; text-align: center; }
+.poople-solver .poople-eyebrow { color: #72533d; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.poople-solver h1 { margin: 0.5rem 0; font-size: clamp(1.8rem, 5vw, 2.75rem); letter-spacing: -0.04em; }
+.poople-solver .poople-form { max-width: 36rem; margin: auto; padding: 1.5rem; border: 1px solid #d8cbbc; border-radius: 0.75rem; background: #faf7f2; }
+.poople-solver label { display: block; margin-bottom: 0.5rem; font-weight: 700; }
+.poople-solver .poople-input-row { display: flex; gap: 0.75rem; }
+.poople-solver input { width: 8rem; min-width: 0; padding: 0.6rem; border: 2px solid #a99c8e; border-radius: 0.3rem; font: 700 1.5rem monospace; letter-spacing: 0.15em; text-align: center; text-transform: uppercase; }
+.poople-solver button { min-height: 2.75rem; padding: 0.7rem 1rem; border: 0; border-radius: 0.3rem; background: #65452e; color: white; font: inherit; font-weight: 650; cursor: pointer; }
+.poople-solver button:hover:not(:disabled) { background: #49311f; }
+.poople-solver button:disabled { opacity: 0.65; cursor: wait; }
+.poople-solver :is(input, button, a):focus-visible { outline: 3px solid #3b67a3; outline-offset: 3px; }
+.poople-solver #poople-hint { margin-bottom: 0; color: #655a50; font-size: 0.85rem; }
+.poople-solver .poople-error { padding: 1rem; background: #fff0ee; border-left: 4px solid #ad3027; color: #8e241c; }
+.poople-solver .poople-summary, .poople-solver .poople-empty { margin: 2rem 0 0.5rem; text-align: center; }
+.poople-solver .poople-legend { text-align: center; font-size: 0.85rem; color: #655a50; }
+.poople-solver .poople-paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.5rem; align-items: start; margin-top: 1.5rem; }
+.poople-solver .poople-path { margin: 0; padding: 1rem; border: 1px solid #e2dcd4; border-radius: 0.5rem; }
+.poople-solver figcaption { margin-bottom: 0.75rem; text-align: center; font-size: 0.8rem; font-weight: 700; color: #655a50; }
+.poople-solver ol { display: grid; gap: 0.3rem; max-width: 15rem; margin: auto; padding: 0; list-style: none; }
+.poople-solver li { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.3rem; }
+.poople-solver .poople-tile { display: grid; place-items: center; aspect-ratio: 1; border: 2px solid #c4bcb2; background: #faf8f5; font-size: 1.6rem; font-weight: 750; }
+.poople-solver .poople-changed { background: #e2eafa; border-color: #526d9c; text-decoration: underline; text-underline-offset: 0.2em; }
+.poople-solver .poople-target { color: white; background: #65452e; border-color: #65452e; }
+.poople-solver .poople-more { margin-top: 1.5rem; text-align: center; }
+.poople-solver footer { margin-top: 3rem; text-align: center; color: #655a50; font-size: 0.85rem; }
+.poople-solver a { color: #65452e; }
+@media (max-width: 420px) {
+  .poople-solver { padding: 1.5rem 1rem; }
+  .poople-solver .poople-form { padding: 1rem; }
+  .poople-solver .poople-input-row { flex-direction: column; }
+  .poople-solver input { width: 100%; }
+}

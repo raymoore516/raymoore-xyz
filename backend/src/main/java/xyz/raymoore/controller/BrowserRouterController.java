@@ -15,7 +15,8 @@ public class BrowserRouterController {
             "/madisonsc/picks/{year}",
             "/madisonsc/picks/{year}/{week}",
             "/madisonsc/contestants/{contestant}/picks",
-            "/survivor"
+            "/survivor",
+            "/poople-solver"
     })
     public String serveReactApplication() {
         return "forward:/index.html";
