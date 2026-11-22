@@ -9,6 +9,7 @@
 .poople-solver .poople-form { max-width: 36rem; margin: auto; padding: 1.5rem; border: 1px solid #d8cbbc; border-radius: 0.75rem; background: #faf7f2; }
 .poople-solver label { display: block; margin-bottom: 0.5rem; font-weight: 700; }
 .poople-solver .poople-input-row { display: flex; gap: 0.75rem; }
+.poople-solver .poople-input-row button { flex-grow: 1; }
 .poople-solver input { width: 8rem; min-width: 0; padding: 0.6rem; border: 2px solid #a99c8e; border-radius: 0.3rem; font: 700 1.5rem monospace; letter-spacing: 0.15em; text-align: center; text-transform: uppercase; }
 .poople-solver button { min-height: 2.75rem; padding: 0.7rem 1rem; border: 0; border-radius: 0.3rem; background: #65452e; color: white; font: inherit; font-weight: 650; cursor: pointer; }
 .poople-solver button:hover:not(:disabled) { background: #49311f; }
