@@ -1,9 +1,10 @@
-ENABLE word list (four-letter subset)
-Originators: Alan Beale and Mendel Cooper.
-License: Public domain.
-Source: https://github.com/dolph/dictionary/blob/master/enable1.txt
-Downloaded: 2026-11-22
-Source SHA-256: 3f16130220645692ed49c7134e24a18504c2ca55b3c012f7290e3e77c63b1a89
-Transformation: retain exactly four ASCII letters, uppercase, deduplicate, sort.
-License reference: https://sources.debian.org/src/openoffice.org-dictionaries/1%3A3.2.1-2/en/README_en_US.txt
-This list is independent of the dictionary used by poople.io.
+Poople accepted-word dictionary snapshot
+Source: https://poople.io/assets/index-CbbZj1rp.js
+Retrieved: 2026-11-22
+Bundle SHA-256: 4e15f14a91768bd0b3c7104ed443dfd4499cbd0b4f7cdcbd1525fa83bfb6f5f9
+Source data: xE; used to construct the jE set returned by cf() for guess validation.
+Transformation: extract the word column, uppercase, deduplicate, sort.
+Word count: 2398
+This snapshot matches the accepted-word list in the retrieved Poople bundle.
+It is separate from the FE daily starting-word list and D0 frequency data.
+Source attribution: poople.io. No public-domain license is asserted for this snapshot.
