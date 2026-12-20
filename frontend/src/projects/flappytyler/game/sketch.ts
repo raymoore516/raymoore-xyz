@@ -83,6 +83,10 @@ export function startGame(host: HTMLDivElement, portrait: HTMLImageElement) {
       observer.observe(host);
       signal.addEventListener('abort', () => observer.disconnect());
       const canvas: HTMLCanvasElement = p.drawingContext.canvas;
+      // Touch starts the flap immediately, but audio may need a release gesture.
+      const resumeAudio = () => audio.resume();
+      canvas.addEventListener('pointerup', resumeAudio, { signal });
+      canvas.addEventListener('touchend', resumeAudio, { signal });
       canvas.addEventListener(
         'pointerdown',
         (event) => {

@@ -1,10 +1,39 @@
 export class GameAudio {
   private context?: AudioContext;
+  private previousSessionType?: string;
 
   unlock() {
     if (!window.AudioContext) return;
-    this.context ??= new AudioContext();
-    void this.context.resume();
+    if (!this.context) {
+      // Request media playback so iOS can play effects in Silent Mode.
+      this.previousSessionType = this.setSessionType('playback');
+      try {
+        this.context = new AudioContext();
+      } catch {
+        this.close();
+        return;
+      }
+    }
+    this.resume();
+  }
+
+  private setSessionType(type: string) {
+    try {
+      const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
+      if (!session || session.type === type) return;
+      const previous = session.type;
+      session.type = type;
+      return previous;
+    } catch {
+      // Some browsers expose the API but restrict session changes.
+    }
+  }
+
+  resume() {
+    if (!this.context || this.context.state === 'running') return;
+    void this.context.resume().catch(() => {
+      // A blocked or interrupted context can be retried on the next gesture.
+    });
   }
 
   tone(from: number, to: number, duration: number, delay = 0) {
@@ -26,5 +55,9 @@ export class GameAudio {
   close() {
     void this.context?.close();
     this.context = undefined;
+    if (this.previousSessionType !== undefined) {
+      this.setSessionType(this.previousSessionType);
+      this.previousSessionType = undefined;
+    }
   }
 }
