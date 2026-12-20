@@ -31,7 +31,7 @@ export default function App() {
         <Route path="/madisonsc/picks/latest" element={<LatestWeekPage />} />
         <Route path="/madisonsc/picks/:year" element={<YearlyPicksPage />} />
         <Route path="/madisonsc/picks/:year/:week" element={<WeeklyPicksPage />} />
-        <Route path="/flappytyler" element={<FlappyTylerPage />} />
+        <Route path="/flappy-tyler" element={<FlappyTylerPage />} />
         <Route path="/poople-solver" element={<PoopleSolverPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
