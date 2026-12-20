@@ -16,6 +16,7 @@ public class BrowserRouterController {
             "/madisonsc/picks/{year}/{week}",
             "/madisonsc/contestants/{contestant}/picks",
             "/survivor",
+            "/flappytyler",
             "/poople-solver"
     })
     public String serveReactApplication() {
