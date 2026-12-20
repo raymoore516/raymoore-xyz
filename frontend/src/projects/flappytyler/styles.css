@@ -1,0 +1,93 @@
+#root:has(> .flappy-tyler) {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100dvh;
+}
+
+.flappy-tyler {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  padding: 0;
+  background: #174364;
+  color: #fff9e3;
+}
+
+.flappy-tyler .game-canvas {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  overflow: hidden;
+}
+
+.flappy-tyler canvas {
+  display: block;
+  image-rendering: pixelated;
+  touch-action: none;
+  user-select: none;
+  cursor: pointer;
+}
+
+.flappy-tyler .score-info {
+  position: absolute;
+  top: var(--hud-top, 9px);
+  right: var(--hud-right, 65px);
+  width: max(24px, var(--hud-size, 22px));
+  aspect-ratio: 1;
+  padding: 0;
+  background: #343063;
+  color: #fff9e3;
+  border: max(1px, calc(var(--hud-size, 22px) / 22)) solid #100b29;
+  box-shadow: 0 2px #100b29;
+  cursor: pointer;
+}
+
+.flappy-tyler .score-info svg {
+  display: block;
+  width: 80%;
+  margin: auto;
+}
+
+.flappy-tyler .score-info:hover,
+.flappy-tyler .score-info:focus-visible {
+  color: #54ffce;
+}
+
+.flappy-tyler .score-rules {
+  width: min(21rem, 92vw);
+  border: 4px solid #100b29;
+  padding: 1.25rem;
+  background: #292450;
+  color: #fff9e3;
+  box-shadow: 0 5px #100b29;
+}
+
+.flappy-tyler .score-rules::backdrop {
+  background: #08052199;
+}
+
+.flappy-tyler .score-rules h2 {
+  margin: 0 0 1rem;
+  font: bold 1.5rem monospace;
+  text-transform: uppercase;
+  color: #ffcb43;
+}
+
+.flappy-tyler .score-rules strong {
+  margin-right: 0.35rem;
+  font: bold 1.2rem monospace;
+  color: #54ffce;
+}
+
+.flappy-tyler .score-rules button {
+  width: 100%;
+  padding: 0.65rem;
+  border: 2px solid #100b29;
+  background: #54ffce;
+  box-shadow: 0 3px #138280;
+  color: #100b29;
+  font: bold 1rem monospace;
+  text-transform: uppercase;
+  cursor: pointer;
+}

@@ -6,6 +6,7 @@ import LatestWeekPage from './projects/madisonsc/pages/picks/LatestWeekPage';
 import WeeklyPicksPage from './projects/madisonsc/pages/picks/WeeklyPicksPage';
 import YearlyPicksPage from './projects/madisonsc/pages/picks/YearlyPicksPage';
 import SurvivorPage from './projects/survivor/pages/SurvivorPage';
+import FlappyTylerPage from './projects/flappytyler/pages/FlappyTylerPage';
 import PoopleSolverPage from './projects/poople-solver/pages/PoopleSolverPage';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 
@@ -25,12 +26,13 @@ export default function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/survivor" element={<SurvivorPage />} />
-        <Route path="/poople-solver" element={<PoopleSolverPage />} />
         <Route path="/madisonsc" element={<RootPage />} />
         <Route path="/madisonsc/contestants/:contestant/picks" element={<ContestantPicksPage />} />
         <Route path="/madisonsc/picks/latest" element={<LatestWeekPage />} />
         <Route path="/madisonsc/picks/:year" element={<YearlyPicksPage />} />
         <Route path="/madisonsc/picks/:year/:week" element={<WeeklyPicksPage />} />
+        <Route path="/flappytyler" element={<FlappyTylerPage />} />
+        <Route path="/poople-solver" element={<PoopleSolverPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>

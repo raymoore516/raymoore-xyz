@@ -4,6 +4,7 @@ import { NavLink, useLocation } from 'react-router-dom';
 const pages = [
   { path: '/', label: 'Home' },
   { path: '/madisonsc/picks/latest', label: 'Madison SC' },
+  { path: '/flappytyler', label: 'Flappy Tyler' },
   { path: '/poople-solver', label: 'Poople Solver' },
 ];
 
